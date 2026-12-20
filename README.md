@@ -2,7 +2,7 @@
 
 Crea un avatar 3D en el navegador, dale una expresión y ponlo a bailar. Puedes descargar una imagen PNG o un GIF de saludo o giro con fondo transparente.
 
-![Neo de peluche, Musa, Atlas, Jazz y Luma](public/neo-avatares.webp)
+![Neo de peluche, Dalia, Atlas, Perla y Luma](public/neo-avatares.webp)
 
 **[Descargar el creador en ZIP](https://github.com/placidovenegas/neo-avatar/archive/refs/heads/main.zip)** · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
 
