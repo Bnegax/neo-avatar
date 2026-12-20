@@ -1,10 +1,33 @@
 # Neo Avatares
 
-Crea un avatar 3D en el navegador, dale una expresión y ponlo a bailar. Puedes descargar una imagen PNG o un GIF de saludo o giro con fondo transparente.
+Crea un avatar 3D en el navegador y haz que reaccione a los eventos de tu web. [Prueba la demo interactiva](https://placidovenegas.github.io/neo-avatar/demo.html).
 
 ![Neo de peluche, Dalia, Atlas, Perla y Luma](public/neo-avatares.webp)
 
 **[Abrir Neo Avatares](https://placidovenegas.github.io/neo-avatar/)** · [Descargar ZIP](https://github.com/placidovenegas/neo-avatar/archive/refs/heads/main.zip) · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
+
+## Integración web
+
+Personaliza a Neo, pulsa **Integrar** y copia el HTML. Este ejemplo mínimo celebra una tarea al pulsar un botón.
+
+```html
+<script src="https://placidovenegas.github.io/neo-avatar/public/neo-avatar.js"></script>
+<neo-avatar id="neo" style="width: 220px"></neo-avatar>
+<button id="done">Completar tarea</button>
+<script>
+  const neo = document.getElementById('neo')
+  neo.saludar()
+  document.getElementById('done').onclick = () => neo.celebrar()
+</script>
+```
+
+El atributo `config` que genera el creador contiene el diseño. Mantén ese atributo al adaptar el ejemplo. Cada instancia funciona por separado y acepta órdenes desde que se crea. Emite `neo-listo` al conectar con el motor.
+
+- Llama a `neo.pensar()` durante una petición y a `neo.reposo()` al terminar. Usa `neo.hablar()` durante la reproducción de voz de tu app. El componente solo anima al personaje.
+- Prueba `neo.expresion('sorprendido')`, `neo.mover('voltereta')` y `neo.mirar(0.8, -0.5)`. Los ejes de la mirada van de −1 a 1. Consulta los identificadores de `faces` y `actions` en [el catálogo](public/catalog.js).
+- Usa `neo.pausar()` y `neo.reproducir()` para detener y reanudar. Si el sistema prefiere reducir el movimiento, arranca en pausa.
+
+Funciona en páginas y vistas web con JavaScript y WebGL. Para alojar el componente en tu servidor, sirve el proyecto público completo por HTTP o HTTPS, mantén las carpetas y apunta el script a tu copia. El componente carga `embed.html` en un iframe transparente. Si usas CSP, permite el origen del alojamiento en `script-src` y `frame-src`.
 
 ## Crea tu primer avatar
 

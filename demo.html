@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo Avatares · Prueba la integración</title>
+<link rel="icon" href="src3d/astra.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f8f8ff;background:#10111a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(920px,92%);margin:0 auto;padding:clamp(16px,5vh,64px) 0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+header,nav,button,header a{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;font-size:14px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 12px}
+p{margin:0;color:#c1c6dc}
+section{margin:26px 0 16px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #35394e;border-radius:26px;overflow:hidden;background:#1a1d2b}
+figure{margin:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 92%,#a692c2,#534c86 44%,#25284e 87%)}
+neo-avatar{width:min(100%,400px)}
+article{padding:clamp(18px,4vw,36px);align-self:center}
+h2{font-size:24px;line-height:1.2;margin:0 0 20px}
+nav{flex-wrap:wrap}
+button{color:inherit;background:#292d41;border:1px solid #40465d;padding:11px 16px;border-radius:12px;font:600 14px system-ui;cursor:pointer}
+button:hover{background:#393f59}
+button[aria-pressed=true]{color:#1b1622;background:#ffd267;border-color:transparent}
+code{display:block;color:#ffdc91;background:#11131f;border-radius:12px;padding:14px 16px;margin-top:22px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#c4cce1}
+footer a{color:#ffdc91}
+@media(max-width:680px){section{grid-template-columns:1fr}neo-avatar{width:min(66vw,32vh)}h1{margin-top:24px}button{padding:9px 12px}nav{gap:7px}article{padding:18px}code{margin-top:14px}h2{font-size:21px;margin-bottom:12px}}
+</style>
+<script defer src="public/neo-avatar.js"></script>
+</head>
+<body>
+<main>
+<header><a id="editor" href="./"><img src="src3d/astra.svg" width="30" height="30" alt=""><b>Neo Avatares</b></a><a id="customize" href="./">Editar diseño ↗</a></header>
+<h1>Tu app habla. Neo reacciona.</h1>
+<p>Elige lo que ocurre en tu aplicación y prueba la llamada que lo hace posible.</p>
+<section>
+<figure><neo-avatar id="neo"></neo-avatar></figure>
+<article>
+<h2 id="status" aria-live="polite">Preparando a Neo…</h2>
+<nav aria-label="Eventos de tu aplicación">
+<button data-action="saludar">Abrir la app</button>
+<button data-action="pensar">Enviar pregunta</button>
+<button data-action="hablar">Leer respuesta</button>
+<button data-action="celebrar">Completar tarea</button>
+<button data-action="reposo">En espera</button>
+</nav>
+<code id="call">neo.saludar()</code>
+</article>
+</section>
+<footer><span>Prueba interactiva · JavaScript</span><a href="https://github.com/placidovenegas/neo-avatar#integración-web">Ver el código ↗</a></footer>
+</main>
+<script>
+const neo=document.getElementById('neo')
+const config=location.hash.slice(1)
+if(config){
+  neo.setAttribute('config',config)
+  document.querySelectorAll('header a').forEach(link=>link.href='./?'+new URLSearchParams(config))
+}
+const labels={saludar:'¡Qué bien verte!',pensar:'Buscando una respuesta…',hablar:'Te leo el resultado',celebrar:'¡Tarea completada!',reposo:'Listo para la siguiente'}
+const controls=document.querySelectorAll('button')
+function run(action){
+  neo[action]()
+  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.action===action))
+  document.getElementById('status').textContent=labels[action]
+  document.getElementById('call').textContent='neo.'+action+'()'
+}
+customElements.whenDefined('neo-avatar').then(()=>{
+  for(const b of controls)b.onclick=()=>run(b.dataset.action)
+})
+neo.addEventListener('neo-listo',()=>{
+  if(!document.querySelector('[aria-pressed=true]'))run('saludar')
+})
+neo.addEventListener('neo-error',()=>document.getElementById('status').textContent='Necesitas un navegador con WebGL.')
+</script>
+</body></html>
