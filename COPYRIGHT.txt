@@ -1,0 +1,9 @@
+Neo Avatares
+© 2026 Plácido Venegas. Todos los derechos reservados sobre el contenido original del proyecto.
+
+El uso comercial requiere autorización previa y por escrito de Plácido Venegas.
+Consulta LICENSE.txt para ver los permisos de uso no comercial y sus límites.
+Repositorio original en https://github.com/placidovenegas/neo-avatar
+
+Los componentes de terceros conservan sus autores y licencias.
+Consulta THIRD_PARTY_NOTICES.md y la carpeta licencias.

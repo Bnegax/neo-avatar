@@ -1,0 +1,60 @@
+Neo Avatares
+Licencia de uso no comercial · Versión 1.0
+© 2026 Plácido Venegas
+
+1. Alcance
+
+Esta licencia cubre el código, el diseño, los gráficos, los modelos, las
+animaciones y el audio originales de Neo Avatares sobre los que Plácido
+Venegas sea titular de derechos. También cubre esos elementos cuando se
+incorporen a versiones modificadas, imágenes, GIF, vídeos u otros archivos
+exportados. Se reservan los derechos que no se conceden expresamente.
+
+2. Usos permitidos
+
+Se concede un permiso gratuito, mundial y no exclusivo para los siguientes
+usos sin finalidad comercial, durante la vigencia de los derechos aplicables.
+
+- Descargar y ejecutar el creador para uso personal o educativo.
+- Estudiar el código y modificar una copia local para uso privado.
+- Crear, guardar, descargar y compartir avatares y sus animaciones, por
+  ejemplo en un perfil personal, un chat o un trabajo escolar.
+
+Conserva los avisos de autoría y licencia en las copias del software.
+Puedes compartir tus creaciones personales sin añadir una marca visible.
+La publicación en GitHub permite ver el repositorio y crear bifurcaciones
+(forks) en los términos de la plataforma. Para redistribuir el programa,
+publicar una versión modificada o alojar otra instancia del editor fuera
+de esos permisos necesitas autorización previa y por escrito del titular.
+
+3. Uso comercial
+
+Cualquier uso comercial de los elementos protegidos por esta licencia
+requiere autorización previa, expresa y por escrito de Plácido Venegas.
+Esto incluye el uso directo o indirecto para obtener una remuneración,
+promocionar una marca, vender productos o prestar servicios comerciales.
+
+Por ejemplo, necesitas permiso para vender avatares, hacer encargos de
+pago, usar un diseño en publicidad o contenido patrocinado o monetizado,
+o incorporar el editor o sus recursos a un producto o servicio comercial.
+La descarga gratuita, la modificación y la atribución de autoría por sí
+solas no conceden permiso comercial.
+
+4. Solicitud de autorización
+
+Contacta con Plácido Venegas a través del perfil indicado a continuación.
+Describe qué elementos quieres utilizar, con qué finalidad, en qué medios
+y durante cuánto tiempo. Evita publicar datos privados en GitHub.
+El envío de la solicitud o la falta de respuesta no implican autorización.
+
+https://github.com/placidovenegas
+https://github.com/placidovenegas/neo-avatar
+
+5. Derechos de terceros y límites
+
+Conservas tus derechos sobre tus propias aportaciones. Los componentes
+externos se rigen por sus respectivas licencias, recogidas en
+THIRD_PARTY_NOTICES.md y en la carpeta licencias/. Estas condiciones no
+restringen los permisos que hayas obtenido de otros titulares, los derechos
+concedidos por los términos de la plataforma de alojamiento ni los límites
+y excepciones previstos en la legislación aplicable.
