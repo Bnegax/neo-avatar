@@ -1,17 +1,17 @@
 # Neo Avatares
 
-Crea un avatar 3D en el navegador y haz que reaccione a los eventos de tu web. [Prueba la demo interactiva](https://placidovenegas.github.io/neo-avatar/demo.html).
+Crea un avatar 3D en el navegador y haz que reaccione a los eventos de tu web. [Prueba la demo interactiva](https://bnegax.github.io/neo-avatar/demo.html).
 
 ![Neo de peluche, Dalia, Atlas, Perla y Luma](public/neo-avatares.webp)
 
-**[Abrir Neo Avatares](https://placidovenegas.github.io/neo-avatar/)** · [Descargar ZIP](https://github.com/placidovenegas/neo-avatar/archive/refs/heads/main.zip) · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
+**[Abrir Neo Avatares](https://bnegax.github.io/neo-avatar/)** · [Descargar ZIP](https://github.com/Bnegax/neo-avatar/archive/refs/heads/main.zip) · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
 
 ## Integración web
 
 Personaliza a Neo, pulsa **Integrar** y copia el HTML. Este ejemplo mínimo celebra una tarea al pulsar un botón.
 
 ```html
-<script src="https://placidovenegas.github.io/neo-avatar/public/neo-avatar.js"></script>
+<script src="https://bnegax.github.io/neo-avatar/public/neo-avatar.js"></script>
 <neo-avatar id="neo" style="width: 220px"></neo-avatar>
 <button id="done">Completar tarea</button>
 <script>
@@ -31,7 +31,7 @@ Funciona en páginas y vistas web con JavaScript y WebGL. Para alojar el compone
 
 ## Crea tu primer avatar
 
-1. [Abre el creador](https://placidovenegas.github.io/neo-avatar/) en un navegador con WebGL. Para usarlo sin conexión, descomprime el ZIP y abre `index.html`.
+1. [Abre el creador](https://bnegax.github.io/neo-avatar/) en un navegador con WebGL. Para usarlo sin conexión, descomprime el ZIP y abre `index.html`.
 2. Elige un diseño. Bajo el avatar encontrarás las formas, los materiales y los colores. Arrástralo para ver cómo queda de perfil.
 3. Prueba **Ojos**, **Gestos** y **Equipo**. En **Animar** puedes elegir un movimiento o un baile con música.
 4. Usa **Guardar** para conservar el diseño en este navegador o **Descargar** para llevarte un PNG o un GIF.
@@ -49,4 +49,4 @@ Los diseños guardados se conservan en el navegador de este dispositivo. Si borr
 
 Consulta la [licencia completa](LICENSE.txt). Para solicitar permiso, contacta con [Plácido Venegas](https://github.com/placidovenegas) e indica el uso previsto, el medio y la duración. Los [componentes de terceros](THIRD_PARTY_NOTICES.md) conservan sus licencias.
 
-© 2026 Plácido Venegas · [Neo Avatares](https://github.com/placidovenegas/neo-avatar)
+© 2026 Plácido Venegas · [Neo Avatares](https://github.com/Bnegax/neo-avatar)
