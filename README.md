@@ -4,11 +4,11 @@ Crea un avatar 3D en el navegador, dale una expresión y ponlo a bailar. Puedes 
 
 ![Neo de peluche, Dalia, Atlas, Perla y Luma](public/neo-avatares.webp)
 
-**[Descargar el creador en ZIP](https://github.com/placidovenegas/neo-avatar/archive/refs/heads/main.zip)** · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
+**[Abrir Neo Avatares](https://placidovenegas.github.io/neo-avatar/)** · [Descargar ZIP](https://github.com/placidovenegas/neo-avatar/archive/refs/heads/main.zip) · [Licencia](LICENSE.txt) · [Créditos](THIRD_PARTY_NOTICES.md)
 
 ## Crea tu primer avatar
 
-1. Descarga y descomprime el ZIP. Abre `index.html` en un navegador con WebGL.
+1. [Abre el creador](https://placidovenegas.github.io/neo-avatar/) en un navegador con WebGL. Para usarlo sin conexión, descomprime el ZIP y abre `index.html`.
 2. Elige un diseño. Bajo el avatar encontrarás las formas, los materiales y los colores. Arrástralo para ver cómo queda de perfil.
 3. Prueba **Ojos**, **Gestos** y **Equipo**. En **Animar** puedes elegir un movimiento o un baile con música.
 4. Usa **Guardar** para conservar el diseño en este navegador o **Descargar** para llevarte un PNG o un GIF.

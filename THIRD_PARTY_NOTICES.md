@@ -10,3 +10,5 @@
 ## Iconos
 
 Los iconos del creador proceden de [Lucide](https://lucide.dev/) y de Feather. [Licencias ISC y MIT](licencias/lucide-LICENSE.txt).
+
+El icono de GitHub de la cabecera procede de [Tabler Icons](https://tabler.io/icons), © 2020–2026 Paweł Kuna. [Licencia MIT](licencias/tabler-LICENSE.txt).
