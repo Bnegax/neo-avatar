@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Equipo creativo",
+  "layout": "pill",
+  "active": 0,
+  "state": "typing",
+  "size": 28,
+  "motion": "auto",
+  "texts": {},
+  "sequence": [
+    {"active": 0, "state": "thinking", "text": "Neo revisa el encargo…", "duration": 2300},
+    {"active": 1, "state": "working", "text": "Nora busca huecos en la agenda…", "duration": 2800},
+    {"active": 2, "state": "typing", "text": "Musa prepara el resumen…", "duration": 2300}
+  ],
+  "members": [
+    {"name": "Neo", "shape": "neo", "color": "#232536"},
+    {"name": "Nora", "shape": "ficha", "color": "#ff2846"},
+    {"name": "Musa", "shape": "rocio", "color": "#ff9500"},
+    {"name": "Hugo", "shape": "panal", "color": "#00b99e"}
+  ]
+}

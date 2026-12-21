@@ -1,0 +1,17 @@
+{
+  "name": "@bnegax/neo-components",
+  "version": "1.0.0",
+  "description": "Creador de Neo Avatares y personajes de chat configurables con JSON",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "repository": "github:Bnegax/neo-avatar",
+  "homepage": "https://bnegax.github.io/neo-avatar/",
+  "exports": {
+    ".": {"types": "./sdk/index.d.mts", "import": "./sdk/index.mjs"},
+    "./example.json": "./sdk/example.json"
+  },
+  "types": "./sdk/index.d.mts",
+  "bin": {"neo-components": "./sdk/serve.mjs"},
+  "files": ["sdk", "public", "src", "src3d", "licencias", "COPYRIGHT.txt", "LICENSE.txt", "THIRD_PARTY_NOTICES.md", "SHA256SUMS.txt", "index.html", "creator.html", "demo.html", "embed.html"],
+  "engines": {"node": ">=18"}
+}

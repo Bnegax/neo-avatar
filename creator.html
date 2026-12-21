@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10111a">
+<meta name="description" content="Crea un avatar 3D para tu web y haz que reaccione a cada evento. Personaliza sus gestos, movimientos, texturas y accesorios.">
+<meta name="author" content="Plácido Venegas">
+<meta name="copyright" content="© 2026 Plácido Venegas · Uso comercial con autorización previa por escrito">
+<link rel="license" href="LICENSE.txt">
+<title>Neo Avatares · Crea tu avatar</title>
+<link rel="icon" href="src3d/astra.svg">
+<link rel="stylesheet" href="public/theme.css?v=199">
+<link rel="stylesheet" href="public/chat.css?v=1">
+<link rel="stylesheet" href="src3d/base-neo.css?v=184">
+<link rel="preload" as="image" href="public/gallery.webp?v=196">
+<link rel="stylesheet" href="src3d/bailes.css?v=189">
+</head>
+<body>
+<header>
+  <button class="brand" id="brand" title="Información y licencia" aria-label="Neo Avatares, información y licencia"><img src="src3d/astra.svg" width="34" height="34" alt=""><b>Neo</b> Avatares</button>
+  <div class="actions">
+    <button id="undo" data-icon="Undo2" title="Deshacer" aria-label="Deshacer" disabled></button>
+    <button id="redo" data-icon="Redo2" title="Rehacer" aria-label="Rehacer" disabled></button>
+    <span class="divider"></span>
+    <button id="save" class="outline" data-icon="Bookmark" aria-label="Guardar" title="Guardar"><span>Guardar</span></button>
+    <button id="integrate" class="outline" aria-label="Integrar en mi app" title="Integrar en mi app"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14.5 4l-5 16"/></svg><span>Integrar</span></button>
+    <button id="export" class="accent" data-icon="Download" aria-label="Descargar" title="Descargar">Descargar</button>
+    <a id="github" class="outline" href="https://github.com/Bnegax/neo-avatar" target="_blank" rel="noopener noreferrer" title="Ver en GitHub" aria-label="Abrir el repositorio de Neo Avatares en GitHub en otra pestaña">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/>
+      </svg>
+    </a>
+  </div>
+</header>
+<main>
+  <nav aria-label="Personalizar">
+    <button data-tab="gallery" data-icon="LayoutGrid" aria-pressed="true">Diseños</button>
+    <button data-tab="eyes" data-icon="Eye">Ojos</button>
+    <button data-tab="faces" data-icon="Smile">Gestos</button>
+    <button data-tab="outfits" data-icon="Shirt">Equipo</button>
+    <button data-tab="motion" data-icon="Clapperboard">Animar</button>
+    <button id="open-chat" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M10 9v3m4-3v3"/></svg>Chats</button>
+    <button id="info" data-icon="Info" title="Información y licencia" aria-label="Información y licencia"></button>
+  </nav>
+  <section id="stage" aria-label="Vista previa del avatar" data-sky="valle">
+    <div id="land"></div>
+    <div id="avatar"><div class="base-neo" aria-hidden="true"></div></div>
+    <div class="sky-controls">
+      <button id="sky" class="glass" data-icon="Image" aria-expanded="false" aria-controls="scenes">Fondo <i data-icon="ChevronDown"></i></button>
+      <div id="scenes" hidden></div>
+      <div class="view-controls glass">
+        <button id="pause" aria-label="Pausar" title="Pausar" data-icon="Pause"></button>
+        <button id="expand" title="Ampliar" aria-label="Ampliar" data-icon="Maximize"></button>
+      </div>
+    </div>
+    <div class="quick" role="group" aria-label="Personalización rápida">
+      <div class="strip" id="forms" role="group" aria-label="Formas"></div>
+      <div class="strip" id="textures" role="group" aria-label="Texturas"></div>
+      <div class="color-row">
+        <div class="strip" id="colors" role="group" aria-label="Colores"></div>
+        <label class="picker" title="Color personalizado" data-icon="Plus"><input id="custom-color" type="color" aria-label="Elegir color personalizado"></label>
+      </div>
+    </div>
+  </section>
+  <aside aria-labelledby="heading">
+    <h1 id="heading">Diseños</h1>
+    <div id="tools"></div>
+    <div id="choices"></div>
+  </aside>
+</main>
+<dialog id="modal" aria-labelledby="title"><button id="close" data-icon="X" aria-label="Cerrar"></button><h2 id="title"></h2><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="loading" role="status"><img src="src3d/astra.svg" alt="" width="58" height="58"><strong>Neo Avatares</strong><span>Preparando tu avatar…</span></div>
+<noscript><style>#loading{display:none}header,main{visibility:hidden}</style><p style="position:fixed;inset:30px">Activa JavaScript para crear tu avatar.</p></noscript>
+<script src="src3d/hand-motion.js?v=186"></script>
+<script src="src3d/gl3d.js?v=190"></script>
+<script src="public/start.js"></script>
+<script src="src/util.js"></script>
+<script src="src/shapes.js"></script>
+<script src="src/eyes.js"></script>
+<script src="src/states.js"></script>
+<script src="src/gaze.js"></script>
+<script src="src/light.js"></script>
+<script src="src3d/vendor/delaunator.js"></script><script src="src3d/volume.js"></script>
+<script src="src3d/oba-shapes.js"></script>
+<script src="src3d/heads.js?v=neo3"></script>
+<script src="src3d/formas-blob.js?v=146"></script>
+<script src="src3d/hair.js"></script>
+<script src="src3d/fur.js?v=160"></script>
+<script src="src3d/hairx.js"></script>
+<script src="src3d/rig3d.js"></script>
+<script src="src3d/accessories.js?v=186"></script>
+<script src="src3d/effects3d.js?v=astra63b"></script>
+<script src="src3d/symbols3d.js"></script>
+<script src="src3d/neodesktop-eyes.js"></script>
+<script src="src3d/estados3d.js"></script>
+<script src="src3d/pantalla3d.js"></script>
+<script src="src3d/pisada.js?v=188"></script>
+<script src="src3d/bailes.js?v=189"></script>
+<script src="src3d/musica-baile.js?v=189"></script>
+<script src="src3d/pantalla-tinta.js?v=189"></script>
+<script src="src3d/presets.js?v=167"></script>
+<script src="src3d/avatar3d.js?v=190"></script>
+<script src="src3d/outfits.js"></script>
+<script src="src3d/artwork.js?v=190"></script>
+<script src="public/icons.js?v=193"></script>
+<script src="public/catalog.js?v=196"></script>
+<script defer src="public/chat-editor.js?v=1"></script>
+<script src="public/creator.js?v=201"></script>
+</body>
+</html>

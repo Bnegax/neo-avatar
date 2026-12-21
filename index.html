@@ -2,108 +2,162 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10111a">
-<meta name="description" content="Crea un avatar 3D para tu web y haz que reaccione a cada evento. Personaliza sus gestos, movimientos, texturas y accesorios.">
-<meta name="author" content="Plácido Venegas">
-<meta name="copyright" content="© 2026 Plácido Venegas · Uso comercial con autorización previa por escrito">
-<link rel="license" href="LICENSE.txt">
-<title>Neo Avatares · Crea tu avatar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Components · Avatares y chat</title>
+<meta name="description" content="Instala Neo Components y crea personajes, grupos de chat y campos de mensaje con JSON. Prueba los ejemplos y copia el código.">
 <link rel="icon" href="src3d/astra.svg">
-<link rel="stylesheet" href="public/theme.css?v=199">
-<link rel="stylesheet" href="src3d/base-neo.css?v=184">
-<link rel="preload" as="image" href="public/gallery.webp?v=196">
-<link rel="stylesheet" href="src3d/bailes.css?v=189">
+<link rel="stylesheet" href="public/docs.css">
+<script>
+const params=new URLSearchParams(location.search)
+if(["forma","color","acabado","cara","expresion","chat"].some(k=>params.has(k)))location.replace("creator.html"+location.search+location.hash)
+try{document.documentElement.dataset.theme=localStorage.getItem("neo.docs.theme")||"system"}catch{}
+</script>
+<script defer src="public/neo-avatar.js"></script>
+<script defer src="public/docs.js"></script>
 </head>
 <body>
 <header>
-  <button class="brand" id="brand" title="Información y licencia" aria-label="Neo Avatares, información y licencia"><img src="src3d/astra.svg" width="34" height="34" alt=""><b>Neo</b> Avatares</button>
-  <div class="actions">
-    <button id="undo" data-icon="Undo2" title="Deshacer" aria-label="Deshacer" disabled></button>
-    <button id="redo" data-icon="Redo2" title="Rehacer" aria-label="Rehacer" disabled></button>
-    <span class="divider"></span>
-    <button id="save" class="outline" data-icon="Bookmark" aria-label="Guardar" title="Guardar"><span>Guardar</span></button>
-    <button id="integrate" class="outline" aria-label="Integrar en mi app" title="Integrar en mi app"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14.5 4l-5 16"/></svg><span>Integrar</span></button>
-    <button id="export" class="accent" data-icon="Download" aria-label="Descargar" title="Descargar">Descargar</button>
-    <a id="github" class="outline" href="https://github.com/Bnegax/neo-avatar" target="_blank" rel="noopener noreferrer" title="Ver en GitHub" aria-label="Abrir el repositorio de Neo Avatares en GitHub en otra pestaña">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/>
-      </svg>
-    </a>
-  </div>
+<button id="menu" aria-label="Abrir navegación" aria-controls="sections" aria-expanded="false" data-icon="menu"></button>
+<a class="brand" href="#inicio"><img alt="" src="src3d/astra.svg" width="32" height="32">Neo Components</a>
+<span class="version">v1.0.0</span>
+<div class="tools">
+<button id="search" aria-label="Buscar en la documentación" data-icon="search"><span>Buscar</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/Bnegax/neo-avatar" aria-label="GitHub" title="Ver código en GitHub" data-icon="github"></a>
+<div class="seg" id="theme" role="group" aria-label="Tema">
+<button data-theme="light" data-icon="sun" aria-label="Claro" title="Claro"></button>
+<button data-theme="system" data-icon="monitor" aria-label="Sistema" title="Sistema"></button>
+<button data-theme="dark" data-icon="moon" aria-label="Oscuro" title="Oscuro"></button>
+</div>
+</div>
 </header>
+<div class="columns">
+<nav id="sections" aria-label="Documentación">
+<h3>Primeros pasos</h3>
+<a href="#inicio" data-icon="book">Introducción</a>
+<a href="#instalar" data-icon="terminal">Instalación</a>
+<a href="#personajes" data-icon="braces">Personajes con JSON</a>
+<h3>Componentes</h3>
+<a href="#avatar" data-icon="face">Avatar 3D</a>
+<a href="#chat" data-icon="chat">Chat de equipo</a>
+<a href="#actividad" data-icon="pulse">Actividad</a>
+<a href="#input" data-icon="input">Campo de mensaje</a>
+<h3>Personalización</h3>
+<a href="#secuencias" data-icon="play">Secuencias</a>
+<a href="#temas" data-icon="sun">Color y tema</a>
+<a href="creator.html" data-icon="edit">Creador de avatares <span>↗</span></a>
+<a href="creator.html?chat=1" data-icon="grid">Editor de chat <span>↗</span></a>
+</nav>
 <main>
-  <nav aria-label="Personalizar">
-    <button data-tab="gallery" data-icon="LayoutGrid" aria-pressed="true">Diseños</button>
-    <button data-tab="eyes" data-icon="Eye">Ojos</button>
-    <button data-tab="faces" data-icon="Smile">Gestos</button>
-    <button data-tab="outfits" data-icon="Shirt">Equipo</button>
-    <button data-tab="motion" data-icon="Clapperboard">Animar</button>
-    <button id="info" data-icon="Info" title="Información y licencia" aria-label="Información y licencia"></button>
-  </nav>
-  <section id="stage" aria-label="Vista previa del avatar" data-sky="valle">
-    <div id="land"></div>
-    <div id="avatar"><div class="base-neo" aria-hidden="true"></div></div>
-    <div class="sky-controls">
-      <button id="sky" class="glass" data-icon="Image" aria-expanded="false" aria-controls="scenes">Fondo <i data-icon="ChevronDown"></i></button>
-      <div id="scenes" hidden></div>
-      <div class="view-controls glass">
-        <button id="pause" aria-label="Pausar" title="Pausar" data-icon="Pause"></button>
-        <button id="expand" title="Ampliar" aria-label="Ampliar" data-icon="Maximize"></button>
-      </div>
-    </div>
-    <div class="quick" role="group" aria-label="Personalización rápida">
-      <div class="strip" id="forms" role="group" aria-label="Formas"></div>
-      <div class="strip" id="textures" role="group" aria-label="Texturas"></div>
-      <div class="color-row">
-        <div class="strip" id="colors" role="group" aria-label="Colores"></div>
-        <label class="picker" title="Color personalizado" data-icon="Plus"><input id="custom-color" type="color" aria-label="Elegir color personalizado"></label>
-      </div>
-    </div>
-  </section>
-  <aside aria-labelledby="heading">
-    <h1 id="heading">Diseños</h1>
-    <div id="tools"></div>
-    <div id="choices"></div>
-  </aside>
+<section id="inicio">
+<div class="heading"><h1>Neo Components</h1><a class="action" href="creator.html?chat=1">Abrir editor <span>↗</span></a></div>
+<p class="intro">Avatares, grupos y mensajes para tu aplicación.</p>
+<div class="preview">
+<div class="toolbar"><div class="seg" id="mode"><button data-mode="view" data-icon="eye">Vista previa</button><button data-mode="code" data-icon="code">Código</button></div>
+<button id="replay" data-icon="replay" title="Repetir la secuencia" aria-label="Repetir la secuencia"></button></div>
+<div class="stage" id="live">
+<div class="conversation">
+<div id="head"></div>
+<div class="question">¿Cómo va la nueva web?</div>
+<div class="reply"><img alt="" width="29" height="29" id="author"><div><strong id="author-name"></strong><span>La portada ya está lista. ¿La revisamos juntos?</span></div></div>
+<div id="busy"></div>
+<div id="message"></div>
+</div>
+</div>
+<div id="live-code" hidden></div>
+<div class="options"><span>Cabecera</span><div class="seg" id="layouts"><button data-layout="pill">Píldora</button><button data-layout="square">Cuadrado</button><button data-layout="row">Fila</button></div></div>
+</div>
+<p>Escribe un mensaje para probar la conversación. La demostración se ejecuta en tu navegador y no envía datos a un servidor.</p>
+</section>
+<section id="instalar"><h2>Instalación</h2>
+<p>Instala el paquete desde GitHub en tu proyecto. El módulo de chat funciona con JavaScript y TypeScript, sin dependencias de interfaz.</p>
+<pre><code>npm i github:Bnegax/neo-avatar</code></pre>
+<p>Para abrir la guía y el creador en tu equipo, ejecuta este comando y abre el enlace local que imprime la terminal.</p>
+<pre><code>npx neo-components</code></pre>
+</section>
+<section id="personajes"><h2>Personajes con JSON</h2>
+<p>Cambia la forma o el color y copia el código para un elemento <code>&lt;img id="personaje"&gt;</code>. Puedes importar un equipo completo en el editor.</p>
+<div class="sample identity"><img width="98" height="98" alt="Personaje de ejemplo" id="person"><div><label>Forma <select id="shape"></select></label><label>Color <input type="color" id="color" value="#ff2846"></label></div></div>
+<pre><code id="character-code"></code></pre>
+<p>Guarda <code>name</code>, <code>shape</code> y <code>color</code> en el perfil del bot. Añade <code>ink</code> para elegir el color de los ojos. El objeto <code>design</code> conserva los ajustes del creador 3D.</p>
+<a class="link" href="sdk/example.json" download>Descargar equipo de ejemplo ↓</a>
+</section>
+<section id="avatar"><h2>Avatar 3D</h2>
+<p>Personaliza el cuerpo, los ojos o los accesorios en el <a href="creator.html">creador</a>. Pulsa <b>Integrar</b> para copiar el HTML de tu diseño.</p>
+<div class="sample actor"><div id="actor"></div><button class="action" id="start3d">Probar animaciones</button><span id="feedback" role="status"></span></div>
+<pre><code>&lt;script src="https://bnegax.github.io/neo-avatar/public/neo-avatar.js"&gt;&lt;/script&gt;
+&lt;neo-avatar id="neo"&gt;&lt;/neo-avatar&gt;</code></pre>
+<p>Usa <code>avatarConfig(personaje)</code> como atributo <code>config</code> para recuperar un diseño de tu JSON. Este componente requiere WebGL. Los avatares planos del chat solo utilizan SVG.</p>
+</section>
+<section id="chat"><h2>Chat de equipo</h2>
+<p>Usa <code>pill</code> para la píldora superior, <code>square</code> para una lista de chats o <code>row</code> para mostrar los miembros en fila. Puedes incluir de uno a cuatro personajes.</p>
+<div class="sample variants" id="variants"></div>
+<pre><code>import { mountChat } from '@bnegax/neo-components'
+
+const equipo = {
+  title: 'Diseño', layout: 'pill', size: 28,
+  members: [
+    { name: 'Nora', shape: 'ficha', color: '#ff2846' },
+    { name: 'Hugo', shape: 'panal', color: '#00b99e' }
+  ]
+}
+const chat = mountChat({
+  header: document.querySelector('#cabecera'),
+  activity: document.querySelector('#actividad')
+}, equipo)</code></pre>
+<p>Reserva dos contenedores vacíos para la cabecera y la actividad. Usa <code>chatAvatar(personaje)</code> como <code>src</code> junto a cada globo. Llama a <code>chat.destroy()</code> al cerrar la conversación.</p>
+</section>
+<section id="actividad"><h2>Actividad</h2>
+<p>Solo se mueve el personaje activo. Cambia de estado y observa el resultado junto al texto.</p>
+<div class="sample states"><div id="status-line"></div><div class="seg" id="states"><button data-state="thinking">Pensar</button><button data-state="working">Trabajar</button><button data-state="typing">Escribir</button><button data-state="idle">Parar</button></div></div>
+<pre><code id="state-code"></code></pre>
+<p>Conecta cada actualización a los eventos de tu aplicación. <code>idle</code> oculta la línea. Si el usuario reduce el movimiento en el sistema, el texto sigue cambiando y el avatar se queda quieto.</p>
+</section>
+<section id="input"><h2>Campo de mensaje</h2><p>El avatar acompaña al texto. El envío se entrega a tu función <code>onSend</code>. Pruébalo aquí.</p>
+<div class="sample"><div id="field"></div><div id="echo" role="status"></div></div>
+<pre><code>import { mountInput } from '@bnegax/neo-components'
+
+const input = mountInput(document.querySelector('#entrada'), {
+  member: { name: 'Musa', shape: 'rocio' },
+  placeholder: 'Escribe a Musa…',
+  onSend: texto => console.log(texto)
+})
+// Al desmontar la vista, llama a input.destroy().</code></pre>
+</section>
+<section id="secuencias"><h2>Secuencias</h2>
+<p>Pasa una lista de acciones en orden. Cada paso indica el miembro, el texto y su duración en milisegundos. Una nueva secuencia sustituye a la anterior.</p>
+<div class="sample states"><div id="queue"></div><div class="seg"><button id="sequence" data-icon="play">Reproducir</button><button id="stop">Detener</button></div></div>
+<pre><code id="queue-code"></code></pre>
+<p>También puedes incluir la lista en <code>sequence</code> dentro del JSON del equipo y llamar a <code>chat.play()</code>. Usa <code>chat.stop()</code> para cancelar.</p>
+<h3>Acciones del avatar 3D</h3>
+<pre><code>import { playSequence, stopSequence } from '@bnegax/neo-components'
+
+const neo = document.querySelector('#neo')
+neo.addEventListener('neo-listo', () => {
+  playSequence(neo, [
+    'saludar',
+    { action: 'mover', value: 'saltar', duration: 2300 },
+    'celebrar'
+  ])
+})
+// Para interrumpir la serie usa stopSequence(neo).</code></pre>
+</section>
+<section id="temas"><h2>Color y tema</h2><p>Elige claro, oscuro o sistema en la barra superior. Los componentes heredan el color del texto y permiten adaptar la superficie, el borde y el botón de envío.</p>
+<pre><code>.mi-chat {
+  --neo-surface: #fff;
+  --neo-border: #dedee4;
+  --neo-accent: #373947;
+}
+@media (prefers-color-scheme: dark) {
+  .mi-chat {
+    --neo-surface: #202126;
+    --neo-border: #41424b;
+    --neo-accent: #575dda;
+    color: #fff;
+  }
+}</code></pre></section>
+<footer>© 2026 Plácido Venegas · <a href="LICENSE.txt">Licencia de uso no comercial</a> · <a href="THIRD_PARTY_NOTICES.md">Créditos</a></footer>
 </main>
-<dialog id="modal" aria-labelledby="title"><button id="close" data-icon="X" aria-label="Cerrar"></button><h2 id="title"></h2><div id="content"></div></dialog>
-<div id="toast" role="status"></div>
-<div id="loading" role="status"><img src="src3d/astra.svg" alt="" width="58" height="58"><strong>Neo Avatares</strong><span>Preparando tu avatar…</span></div>
-<noscript><style>#loading{display:none}header,main{visibility:hidden}</style><p style="position:fixed;inset:30px">Activa JavaScript para crear tu avatar.</p></noscript>
-<script src="src3d/hand-motion.js?v=186"></script>
-<script src="src3d/gl3d.js?v=190"></script>
-<script src="public/start.js"></script>
-<script src="src/util.js"></script>
-<script src="src/shapes.js"></script>
-<script src="src/eyes.js"></script>
-<script src="src/states.js"></script>
-<script src="src/gaze.js"></script>
-<script src="src/light.js"></script>
-<script src="src3d/vendor/delaunator.js"></script><script src="src3d/volume.js"></script>
-<script src="src3d/oba-shapes.js"></script>
-<script src="src3d/heads.js?v=neo3"></script>
-<script src="src3d/formas-blob.js?v=146"></script>
-<script src="src3d/hair.js"></script>
-<script src="src3d/fur.js?v=160"></script>
-<script src="src3d/hairx.js"></script>
-<script src="src3d/rig3d.js"></script>
-<script src="src3d/accessories.js?v=186"></script>
-<script src="src3d/effects3d.js?v=astra63b"></script>
-<script src="src3d/symbols3d.js"></script>
-<script src="src3d/neodesktop-eyes.js"></script>
-<script src="src3d/estados3d.js"></script>
-<script src="src3d/pantalla3d.js"></script>
-<script src="src3d/pisada.js?v=188"></script>
-<script src="src3d/bailes.js?v=189"></script>
-<script src="src3d/musica-baile.js?v=189"></script>
-<script src="src3d/pantalla-tinta.js?v=189"></script>
-<script src="src3d/presets.js?v=167"></script>
-<script src="src3d/avatar3d.js?v=190"></script>
-<script src="src3d/outfits.js"></script>
-<script src="src3d/artwork.js?v=190"></script>
-<script src="public/icons.js?v=193"></script>
-<script src="public/catalog.js?v=196"></script>
-<script src="public/creator.js?v=199"></script>
-</body>
-</html>
+<aside><h3>En esta página</h3><div id="toc"></div><a href="creator.html" class="launch" data-icon="edit">Crear un avatar ↗</a></aside>
+</div>
+<dialog id="finder"><input type="search" aria-label="Buscar" placeholder="Buscar componentes y guías…" autofocus><div></div></dialog>
+</body></html>

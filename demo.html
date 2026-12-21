@@ -33,7 +33,7 @@ footer a{color:#ffdc91}
 </head>
 <body>
 <main>
-<header><a id="editor" href="./"><img src="src3d/astra.svg" width="30" height="30" alt=""><b>Neo Avatares</b></a><a id="customize" href="./">Editar diseño ↗</a></header>
+<header><a id="editor" href="./"><img src="src3d/astra.svg" width="30" height="30" alt=""><b>Neo Components</b></a><a id="customize" href="./creator.html">Editar diseño ↗</a></header>
 <h1>Tu app habla. Neo reacciona.</h1>
 <p>Elige lo que ocurre en tu aplicación y prueba la llamada que lo hace posible.</p>
 <section>
@@ -57,7 +57,7 @@ const neo=document.getElementById('neo')
 const config=location.hash.slice(1)
 if(config){
   neo.setAttribute('config',config)
-  document.querySelectorAll('header a').forEach(link=>link.href='./?'+new URLSearchParams(config))
+  document.getElementById('customize').href='./creator.html?'+new URLSearchParams(config)
 }
 const labels={saludar:'¡Qué bien verte!',pensar:'Buscando una respuesta…',hablar:'Te leo el resultado',celebrar:'¡Tarea completada!',reposo:'Listo para la siguiente'}
 const controls=document.querySelectorAll('button')
