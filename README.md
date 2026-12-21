@@ -19,16 +19,20 @@ El segundo comando sirve la guía y el creador en una dirección local. Detén e
 
 ## Conversación y personajes
 
-Reserva elementos vacíos con los identificadores `grupo`, `actividad` y `entrada`. En el módulo de tu aplicación puedes importar el [ejemplo de equipo](sdk/example.json) o pegar la configuración que exporta el editor.
+La guía está disponible en español e inglés. El código de los ejemplos usa siempre identificadores ingleses. En [Chat de equipo](chat.html) puedes probar los mensajes y configurar la píldora en pestañas separadas. [Globos](globos.html) muestra cada tipo de mensaje. En [Actividad](actividad.html) puedes probar el estado de un bot o reproducir los turnos del equipo en la pestaña Secuencias.
+
+Para mostrar solo la cabecera usa `mountChatHeader(header, config)`. Para mostrar solo el estado usa `mountChat({ activity }, config)`. La integración conjunta con `mountChat({ header, activity }, config)` sigue disponible.
+
+Reserva elementos vacíos con los identificadores `grupo` y `actividad`. En el módulo de tu aplicación puedes importar el [ejemplo de equipo](sdk/example.json) o pegar la configuración que exporta el editor.
 
 ```js
-import { parseChat, mountChat, mountInput } from '@bnegax/neo-components'
+import { parseChat, mountChat } from '@bnegax/neo-components'
 
 const equipo = parseChat({
   title: 'Equipo', layout: 'pill', state: 'idle',
   members: [
-    { name: 'Nora', shape: 'ficha', color: '#ff2846' },
-    { name: 'Hugo', shape: 'panal', color: '#00b99e' }
+    { name: 'Nora', shape: 'tile', color: '#ff2846' },
+    { name: 'Hugo', shape: 'honeycomb', color: '#00b99e' }
   ],
   sequence: [
     { active: 0, state: 'thinking', text: 'Nora revisa la agenda…', duration: 2000 },
@@ -39,20 +43,44 @@ const chat = mountChat({
   header: document.getElementById('grupo'),
   activity: document.getElementById('actividad')
 }, equipo)
-const input = mountInput(document.getElementById('entrada'), {
-  member: equipo.members[0],
-  onSend: texto => chat.play()
-})
+await chat.play()
 ```
 
-El ejemplo reproduce una secuencia local al enviar. En tu aplicación conecta `onSend` a tu propio servicio. Usa `chat.update({...equipo, active: 1, state: 'working'})` para reflejar el progreso real, `chat.stop()` para detenerlo y `chat.destroy()` e `input.destroy()` al desmontar la vista.
+El ejemplo reproduce una secuencia local. Usa `chat.update({...equipo, active: 1, state: 'working'})` para reflejar el progreso real, `chat.stop()` para detenerlo y `chat.destroy()` al desmontar la vista.
 
-- Cabeceras de uno a cuatro miembros con `pill`, `square` o `row`. En `active`, el primer miembro es el 0.
+- La cabecera de `mountChat` siempre es una píldora con el título. `layout` distribuye de uno a cuatro avatares dentro de ella, solapados (`pill`), en cuadrado (`square`) o en fila (`row`). En `active`, el primer miembro es el 0.
 - `chatAvatar(personaje)` devuelve una URL SVG para el atributo `src`. La política de imágenes debe admitir `data:`. Los estados son `idle`, `thinking`, `working` y `typing`. Solo se anima el indicador, respetando el movimiento reducido del sistema.
-- Cada paso de `chat.play(pasos)` admite `active`, `state`, `duration` en milisegundos y `text`. Admite hasta 64 pasos. Devuelve una promesa que indica si la cola terminó. Otra reproducción o actualización la cancela.
+- Cada paso de `chat.play(pasos)` admite `active`, `state`, `duration` en milisegundos y `text`. Si indicas `active` y no hay un texto personalizado, la línea nombra a ese miembro. La lista admite hasta 64 pasos y se reproduce una vez. La promesa indica si la cola terminó. Otra reproducción o actualización la cancela.
+- En el chat, `darkColor` sustituye a `color` cuando el contenedor usa `color-scheme: dark`. Por ejemplo, Neo usa `"darkColor": "#ffffff"` en la guía. Si omites `ink`, los ojos cambian de color para mantener el contraste.
 - Para un personaje individual usa `createCharacter(json)`. `avatarConfig(personaje)` genera la configuración del avatar 3D a partir del campo `design` y el color. El chat usa siempre la silueta plana de `shape`.
 
 ## Integración web
+
+En **Avatar 3D**, combina forma, color, material y gesto en **General**. La vista previa conserva el diseño al abrir los catálogos completos, como `avatar-formas.html`, `avatar-expresiones.html`, `avatar-disfraces.html` y `avatar-animaciones.html`. Para usarlo en tu aplicación, copia el HTML o convierte el JSON con `avatarConfig`. Sirve la distribución completa en la misma ruta relativa que el ejemplo.
+
+```js
+import { avatarConfig } from '@bnegax/neo-components'
+
+const neo = document.querySelector('neo-avatar')
+neo.configure(avatarConfig({
+  name: 'Neo', color: '#ffc338',
+  design: { shape: 'soft-cube', material: 'smooth', eyes: 'pill', outfit: 'musician' }
+}))
+neo.speed(1)
+neo.repeat(true)
+neo.move('robotbeat')
+```
+
+Para obtener las opciones disponibles, escucha `neo-catalog` y llama a `neo.getCatalog()`. El objeto `event.detail` incluye `shapes`, `colors`, `materials`, `eyes` (visores), `faces`, `faceGroups`, `outfits`, `moves` y `geometry`. La velocidad de los movimientos de cuerpo y los recorridos admite valores de 0,5 a 1,5. El modo de movimiento reducido comienza en pausa. Conecta `neo.play()` a una acción del usuario para activarlo.
+
+En **Crear personaje** (`personajes.html`) puedes guardar los parámetros editables o el contorno compatible con el estudio. Las antenas requieren el formato de parámetros. Para aplicar cualquiera de los dos JSON usa `neo.setGeometry(shape)` con el objeto ya leído. El evento `neo-geometry` devuelve el contorno en `detail.outline` o un mensaje en `detail.error`.
+
+```js
+neo.setGeometry({
+  version: 1, name: "Nova", color: "#8065ff", material: "smooth",
+  parameters: { body: "round", width: 1.04, height: 0.92, ears: "cat", earSize: 0.85 }
+})
+```
 
 Personaliza a Neo, pulsa **Integrar** y copia el HTML. Este ejemplo mínimo celebra una tarea al pulsar un botón.
 
@@ -62,18 +90,19 @@ Personaliza a Neo, pulsa **Integrar** y copia el HTML. Este ejemplo mínimo cele
 <button id="done">Completar tarea</button>
 <script>
   const neo = document.getElementById('neo')
-  neo.saludar()
-  document.getElementById('done').onclick = () => neo.celebrar()
+  neo.greet()
+  document.getElementById('done').onclick = () => neo.celebrate()
 </script>
 ```
 
-El atributo `config` que genera el creador contiene el diseño. Mantén ese atributo al adaptar el ejemplo. Cada instancia funciona por separado y acepta órdenes desde que se crea. Emite `neo-listo` al conectar con el motor.
+El atributo `config` que genera el creador contiene el diseño. Mantén ese atributo al adaptar el ejemplo. Cada instancia funciona por separado y acepta órdenes desde que se crea. Emite `neo-ready` al conectar con el motor.
 
-En ese evento puedes ejecutar `playSequence(neo, ['saludar', {action:'mover', value:'saltar', duration:2300}, 'celebrar'])` y cancelar con `stopSequence(neo)`. Ambas funciones se importan de `@bnegax/neo-components`. Las acciones se encadenan por duración, sin esperar a una respuesta de red.
+En ese evento puedes ejecutar `playSequence(neo, ['greet', {action:'move', value:'jump', duration:2300}, 'celebrate'])` y cancelar con `stopSequence(neo)`. Ambas funciones se importan de `@bnegax/neo-components`. Las acciones se encadenan por duración, sin esperar a una respuesta de red.
 
-- Llama a `neo.pensar()` durante una petición y a `neo.reposo()` al terminar. Usa `neo.hablar()` durante la reproducción de voz de tu app. El componente solo anima al personaje.
-- Prueba `neo.expresion('sorprendido')`, `neo.mover('voltereta')` y `neo.mirar(0.8, -0.5)`. Los ejes de la mirada van de −1 a 1. Consulta los identificadores de `faces` y `actions` en [el catálogo](public/catalog.js).
-- Usa `neo.pausar()` y `neo.reproducir()` para detener y reanudar. Si el sistema prefiere reducir el movimiento, arranca en pausa.
+- Llama a `neo.think()` durante una petición y a `neo.rest()` al terminar. Usa `neo.speak()` durante la reproducción de voz de tu app. El componente solo anima al personaje.
+- Usa `neo.previewExpression('happy')` para seleccionar o repetir un gesto con una transición breve de los ojos, incluso en pausa. Resérvalo para una selección explícita del usuario.
+- Prueba `neo.expression('surprised')`, `neo.move('flip')` y `neo.look(0.8, -0.5)`. Los ejes de la mirada van de −1 a 1. Consulta los identificadores de `faces` y `moves` en el evento `neo-catalog`.
+- Usa `neo.pause()` y `neo.play()` para detener y reanudar. Si el sistema prefiere reducir el movimiento, arranca en pausa.
 
 Funciona en páginas y vistas web con JavaScript y WebGL. Para alojar el componente en tu servidor, sirve el proyecto público completo por HTTP o HTTPS, mantén las carpetas y apunta el script a tu copia. El componente carga `embed.html` en un iframe transparente. Si usas CSP, permite el origen del alojamiento en `script-src` y `frame-src`.
 

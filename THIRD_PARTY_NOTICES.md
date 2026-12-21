@@ -12,3 +12,7 @@
 Los iconos del creador proceden de [Lucide](https://lucide.dev/) y de Feather. [Licencias ISC y MIT](licencias/lucide-LICENSE.txt).
 
 El icono de GitHub de la cabecera procede de [Tabler Icons](https://tabler.io/icons), © 2020–2026 Paweł Kuna. [Licencia MIT](licencias/tabler-LICENSE.txt).
+
+## Controles
+
+La guía utiliza React, shadcn/ui, Base UI y Tailwind CSS. La distribución incluye sus avisos en la carpeta `licencias`.

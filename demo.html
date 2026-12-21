@@ -41,13 +41,13 @@ footer a{color:#ffdc91}
 <article>
 <h2 id="status" aria-live="polite">Preparando a Neo…</h2>
 <nav aria-label="Eventos de tu aplicación">
-<button data-action="saludar">Abrir la app</button>
-<button data-action="pensar">Enviar pregunta</button>
-<button data-action="hablar">Leer respuesta</button>
-<button data-action="celebrar">Completar tarea</button>
-<button data-action="reposo">En espera</button>
+<button data-action="greet">Abrir la app</button>
+<button data-action="think">Enviar pregunta</button>
+<button data-action="speak">Leer respuesta</button>
+<button data-action="celebrate">Completar tarea</button>
+<button data-action="rest">En espera</button>
 </nav>
-<code id="call">neo.saludar()</code>
+<code id="call">neo.greet()</code>
 </article>
 </section>
 <footer><span>Prueba interactiva · JavaScript</span><a href="https://github.com/Bnegax/neo-avatar#integración-web">Ver el código ↗</a></footer>
@@ -59,7 +59,7 @@ if(config){
   neo.setAttribute('config',config)
   document.getElementById('customize').href='./creator.html?'+new URLSearchParams(config)
 }
-const labels={saludar:'¡Qué bien verte!',pensar:'Buscando una respuesta…',hablar:'Te leo el resultado',celebrar:'¡Tarea completada!',reposo:'Listo para la siguiente'}
+const labels={greet:'¡Qué bien verte!',think:'Buscando una respuesta…',speak:'Te leo el resultado',celebrate:'¡Tarea completada!',rest:'Listo para la siguiente'}
 const controls=document.querySelectorAll('button')
 function run(action){
   neo[action]()
@@ -70,8 +70,8 @@ function run(action){
 customElements.whenDefined('neo-avatar').then(()=>{
   for(const b of controls)b.onclick=()=>run(b.dataset.action)
 })
-neo.addEventListener('neo-listo',()=>{
-  if(!document.querySelector('[aria-pressed=true]'))run('saludar')
+neo.addEventListener('neo-ready',()=>{
+  if(!document.querySelector('[aria-pressed=true]'))run('greet')
 })
 neo.addEventListener('neo-error',()=>document.getElementById('status').textContent='Necesitas un navegador con WebGL.')
 </script>

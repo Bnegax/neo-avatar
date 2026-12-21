@@ -5,13 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neo · Avatar interactivo</title>
 <style>
-body{margin:0;overflow:hidden}
+:root{color-scheme:only light;background:transparent}
+body{margin:0;overflow:hidden;background:transparent}
 #avatar{position:absolute;inset:0;margin:auto;width:100vmin;height:100vmin;touch-action:none}
+#stage{position:absolute;inset:0;container-type:size;overflow:hidden}
+#stage>svg,#naturaleza>g,#ondas-neo{display:none}
+#stage.garden{--lejos:#928cb8;--medio:#6f7ba0;background:linear-gradient(#8eb9e9,#ffe4ba 58%)}
+#stage.garden>svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage.garden #rincon-neo{z-index:1}
+#stage.garden #naturaleza{z-index:2}
+.garden #neo{position:absolute;inset-inline:0;margin:auto;width:100vmin;height:100vmin;top:calc(68% - 50vmin * (1 + var(--apoyo-neo,.4)));transform-origin:50% calc(50% * (1 + var(--apoyo-neo,.4)));transform:translate(var(--senda-x,0px),var(--senda-y,0px)) scale(var(--profundidad,.42))}
+.en-agua .neo3d-sombra{visibility:hidden}
 #loading{font:14px system-ui;color:white;background:#202333;padding:12px}
 </style>
 </head>
 <body id="neo-embed">
-<div id="stage"><div id="avatar"></div></div>
+<div id="stage"><svg id="naturaleza" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+    <g id="mariposa"><path fill="#f88556" stroke="#673156" stroke-width="2" d="M0 0C-34-38-31-1-15 1Q-17 19 0 6Q17 19 15 1C31-1 34-38 0 0"/><path fill="#ffda71" d="M-5 0Q-25-20-18-6ZM5 0Q25-20 18-6Z"/><rect x="-2" y="-7" width="4" height="16" rx="2" fill="#382442"/></g>
+    <g id="hoja"><path fill="#ffc353" d="M-17 0Q-6-21 19-4Q10 15-17 0"/><path d="M-22 2L12-3" stroke="#a46337" stroke-width="2"/></g>
+    <g id="florecer"><path d="M0 0q-8-34 7-44" fill="none" stroke="#346944" stroke-width="5"/><path fill="#3c8653" d="M0-6q-18-2-24-21Q0-26 0-6M1-8q5-18 25-16Q14-7 1-8"/>
+     <path transform="translate(7 -42)" fill="#fff3dc" d="M-7-6Q-8-26 5-10Q23-19 15-3Q30 10 10 9Q2 28-5 10Q-27 16-14 1Q-25-16-7-6"/><circle cx="8" cy="-41" r="7" fill="#ffac46"/></g>
+  </svg>
+<svg id="pradera" aria-hidden="true" viewBox="0 0 1000 800" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="pasto" x2="0" y2="1"><stop stop-color="#99bb81"/><stop offset=".45" stop-color="#70a47a"/><stop offset="1" stop-color="#306b63"/></linearGradient>
+  <linearGradient id="senda" x2="0" y2="1"><stop stop-color="#f6da9d"/><stop offset="1" stop-color="#c78863"/></linearGradient>
+  <g id="abeto"><path d="M-3 0v-24h6V0Z" fill="#584858"/><path d="M0-94l-16 34 8-2-17 32 12-4-20 27Q0-1 33-7L14-34l10 4-16-32 8 2Z" fill="currentColor"/><path d="M0-94l16 34-8-2 16 32-10-4L33-7 0-5Z" fill="#161c44" opacity=".17"/></g>
+  <g id="hierba" fill="currentColor"><path d="M0 0q-2-10-10-15Q0-12 2-4Q3-19 10-22L6-5q6-10 15-9L9 0Z"/></g>
+  <g id="matas" color="#315e57"><use href="#hierba"/><use href="#hierba" transform="translate(26 8) scale(.5)"/><circle cx="-4" cy="-13" r="3" fill="#ffd47f"/><circle cx="10" cy="-21" r="3.5" fill="#fff3cd"/></g>
+ </defs>
+ <g fill="#fff1d2" opacity=".28"><path d="M40 190q30-16 66-12 31-33 75-7 36-4 63 15Z"/><path d="M600 245q48-14 74-11 38-41 82-6 28-4 65 15Z"/></g>
+ <path fill="var(--lejos)" d="M0 348L112 285 183 337 252 309 344 375 435 330 480 366 550 321 593 341 708 248 805 332 886 298 1000 344V530H0Z"/>
+ <path fill="#fff0db" opacity=".47" d="M640 303l68-55 63 55-44-21-9 12-19-18-22 20-6-5ZM65 312l47-27 40 29-34-12-10 7-13-8Z"/>
+ <path fill="var(--medio)" d="M0 325Q90 321 236 401T518 416Q677 350 721 365T1000 302V535H0Z"/>
+ <path fill="#8dc4c8" d="M0 431H1000V512H0Z"/>
+ <path fill="#ffe1ba" opacity=".6" d="M558 439h221l-106 4ZM410 452h238l-182 3ZM710 462h260l-204 2Z"/>
+ <path fill="#50857a" d="M0 375Q150 383 276 442T600 469Q831 488 1000 382V610H0Z"/>
+ <g color="#375d61"><use href="#abeto" transform="translate(10 416) scale(0.80)"/><use href="#abeto" transform="translate(52 426) scale(0.99)"/><use href="#abeto" transform="translate(80 433) scale(1.18)"/><use href="#abeto" transform="translate(128 445) scale(0.82)"/><use href="#abeto" transform="translate(165 454) scale(1.00)"/><use href="#abeto" transform="translate(208 464) scale(0.64)"/><use href="#abeto" transform="translate(238 471) scale(0.83)"/><use href="#abeto" transform="translate(270 479) scale(1.03)"/><use href="#abeto" transform="translate(760 472) scale(0.72)"/><use href="#abeto" transform="translate(802 462) scale(0.98)"/><use href="#abeto" transform="translate(836 453) scale(0.68)"/><use href="#abeto" transform="translate(870 445) scale(0.92)"/><use href="#abeto" transform="translate(920 433) scale(1.18)"/><use href="#abeto" transform="translate(951 426) scale(0.88)"/><use href="#abeto" transform="translate(999 414) scale(1.14)"/></g>
+ <path fill="url(#pasto)" d="M0 461Q177 446 308 475T698 472Q895 436 1000 464V800H0Z"/>
+ <path id="ruta-neo" fill="none" d="M316 475C318 489 224 497 276 514C396 550 814 507 834 604Q842 642 774 674"/>
+ <path fill="url(#senda)" d="M291 461C382 489 188 492 260 516C391 556 783 515 766 621Q755 689 259 800H766Q995 680 891 586C802 485 397 544 292 512C220 491 398 488 291 461Z"/>
+ <g fill="#c6df92" opacity=".48"><ellipse cx="24" cy="483" rx="3" ry="1"/><ellipse cx="361" cy="544" rx="4" ry="2"/><ellipse cx="698" cy="605" rx="5" ry="1"/><ellipse cx="35" cy="666" rx="6" ry="2"/><ellipse cx="372" cy="727" rx="7" ry="1"/><ellipse cx="709" cy="498" rx="8" ry="2"/><ellipse cx="46" cy="559" rx="9" ry="1"/><ellipse cx="383" cy="620" rx="10" ry="2"/><ellipse cx="720" cy="681" rx="11" ry="1"/><ellipse cx="57" cy="742" rx="3" ry="2"/><ellipse cx="394" cy="513" rx="4" ry="1"/><ellipse cx="731" cy="574" rx="5" ry="2"/><ellipse cx="68" cy="635" rx="6" ry="1"/><ellipse cx="405" cy="696" rx="7" ry="2"/><ellipse cx="742" cy="757" rx="8" ry="1"/><ellipse cx="79" cy="528" rx="9" ry="2"/><ellipse cx="416" cy="589" rx="10" ry="1"/><ellipse cx="753" cy="650" rx="11" ry="2"/><ellipse cx="90" cy="711" rx="3" ry="1"/><ellipse cx="427" cy="772" rx="4" ry="2"/><ellipse cx="764" cy="543" rx="5" ry="1"/><ellipse cx="101" cy="604" rx="6" ry="2"/><ellipse cx="438" cy="665" rx="7" ry="1"/><ellipse cx="775" cy="726" rx="8" ry="2"/><ellipse cx="112" cy="497" rx="9" ry="1"/><ellipse cx="449" cy="558" rx="10" ry="2"/><ellipse cx="786" cy="619" rx="11" ry="1"/><ellipse cx="123" cy="680" rx="3" ry="2"/><ellipse cx="460" cy="741" rx="4" ry="1"/><ellipse cx="797" cy="512" rx="5" ry="2"/><ellipse cx="134" cy="573" rx="6" ry="1"/><ellipse cx="471" cy="634" rx="7" ry="2"/><ellipse cx="808" cy="695" rx="8" ry="1"/><ellipse cx="145" cy="756" rx="9" ry="2"/><ellipse cx="482" cy="527" rx="10" ry="1"/><ellipse cx="819" cy="588" rx="11" ry="2"/><ellipse cx="156" cy="649" rx="3" ry="1"/><ellipse cx="493" cy="710" rx="4" ry="2"/><ellipse cx="830" cy="771" rx="5" ry="1"/><ellipse cx="167" cy="542" rx="6" ry="2"/><ellipse cx="504" cy="603" rx="7" ry="1"/><ellipse cx="841" cy="664" rx="8" ry="2"/><ellipse cx="178" cy="725" rx="9" ry="1"/><ellipse cx="515" cy="496" rx="10" ry="2"/></g>
+ <g color="#244e53"><use href="#abeto" transform="translate(24 501) scale(1.9)"/><use href="#abeto" transform="translate(972 512) scale(2.1)"/><use href="#abeto" transform="translate(917 488) scale(1.12)"/></g>
+ <use href="#matas" transform="translate(48 589) scale(1)"/><use href="#matas" transform="translate(118 627) scale(0.7)"/><use href="#matas" transform="translate(168 563) scale(0.48)"/><use href="#matas" transform="translate(215 726) scale(1.4)"/><use href="#matas" transform="translate(326 649) scale(0.7)"/><use href="#matas" transform="translate(755 611) scale(0.6)"/><use href="#matas" transform="translate(904 560) scale(0.6)"/><use href="#matas" transform="translate(942 645) scale(1.1)"/><use href="#matas" transform="translate(884 738) scale(1.4)"/><use href="#matas" transform="translate(60 744) scale(2)"/><use href="#matas" transform="translate(681 709) scale(0.57)"/><use href="#matas" transform="translate(530 636) scale(0.5)"/>
+</svg>
+<svg id="rincon-neo" aria-hidden="true" viewBox="0 0 1000 800" preserveAspectRatio="none">
+   <ellipse cx="153" cy="564" rx="82" ry="9" fill="#204743" opacity=".23"/>
+   <use href="#abeto" color="#24534e" transform="translate(155 565) scale(2.48 2.15)"/>
+   <path fill="#45725a" d="M76 566q-8-29 21-28 1-27 34-21 25-32 48 2 24-9 29 20 24-2 22 23Z"/>
+   <path fill="#305b50" d="M75 566q22-26 56-12 21-31 50-8 39-12 49 16Z"/>
+   <use href="#matas" transform="translate(100 566) scale(.8)"/>
+   <use href="#hierba" color="#60956b" transform="translate(199 568)"/>
+   <g id="ondas-neo" fill="none" stroke="#dcfffb" stroke-width="1.7">
+     <ellipse rx="32" ry="3.8"/><ellipse rx="23" ry="2.8"/>
+     <g fill="#ccf9ff" stroke="none"><circle r="3"/><circle r="2"/><circle r="3"/><circle r="2"/><circle r="2"/><circle r="2"/></g>
+   </g>
+ </svg><div id="neo"><div id="avatar"></div></div></div>
 <div id="loading" hidden role="alert"><span></span></div>
 <script src="public/reactions.js"></script>
 <script src="src3d/hand-motion.js?v=186"></script>
@@ -44,6 +93,12 @@ body{margin:0;overflow:hidden}
 <script src="src3d/presets.js?v=167"></script>
 <script src="src3d/avatar3d.js?v=190"></script>
 <script src="src3d/outfits.js"></script>
+<script src="src3d/formas-chat.js"></script>
+<script src="src3d/generator.js"></script>
+<script src="src3d/catalog-3d.js"></script>
+<script src="src3d/studio-icons.js"></script>
+<script src="src3d/explorar.js"></script>
+<script src="public/component-3d.js"></script>
 <script src="public/catalog.js?v=196"></script>
 <script src="public/creator.js?v=201"></script>
 </body></html>

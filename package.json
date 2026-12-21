@@ -12,6 +12,6 @@
   },
   "types": "./sdk/index.d.mts",
   "bin": {"neo-components": "./sdk/serve.mjs"},
-  "files": ["sdk", "public", "src", "src3d", "licencias", "COPYRIGHT.txt", "LICENSE.txt", "THIRD_PARTY_NOTICES.md", "SHA256SUMS.txt", "index.html", "creator.html", "demo.html", "embed.html"],
+  "files": ["sdk", "public", "src", "src3d", "licencias", "COPYRIGHT.txt", "LICENSE.txt", "THIRD_PARTY_NOTICES.md", "SHA256SUMS.txt", "*.html"],
   "engines": {"node": ">=18"}
 }

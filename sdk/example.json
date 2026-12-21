@@ -4,18 +4,19 @@
   "layout": "pill",
   "active": 0,
   "state": "typing",
-  "size": 28,
+  "size": 34,
   "motion": "auto",
   "texts": {},
   "sequence": [
-    {"active": 0, "state": "thinking", "text": "Neo revisa el encargo…", "duration": 2300},
-    {"active": 1, "state": "working", "text": "Nora busca huecos en la agenda…", "duration": 2800},
-    {"active": 2, "state": "typing", "text": "Musa prepara el resumen…", "duration": 2300}
+    {"active": 0, "state": "thinking", "text": "Neo revisa la propuesta…", "duration": 5200},
+    {"active": 1, "state": "working", "text": "Nora organiza las tareas…", "duration": 6000},
+    {"active": 2, "state": "typing", "text": "Musa escribe los textos…", "duration": 7000},
+    {"active": 3, "state": "working", "text": "Hugo prueba la web en el móvil…", "duration": 6000}
   ],
   "members": [
     {"name": "Neo", "shape": "neo", "color": "#232536"},
-    {"name": "Nora", "shape": "ficha", "color": "#ff2846"},
-    {"name": "Musa", "shape": "rocio", "color": "#ff9500"},
-    {"name": "Hugo", "shape": "panal", "color": "#00b99e"}
+    {"name": "Nora", "shape": "tile", "color": "#ff2846"},
+    {"name": "Musa", "shape": "dew", "color": "#ff9500"},
+    {"name": "Hugo", "shape": "honeycomb", "color": "#00b99e"}
   ]
 }

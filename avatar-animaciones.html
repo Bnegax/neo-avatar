@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animaciones · Avatar 3D · Neo Components</title>
+<meta name="description" content="Crea avatares y grupos de chat con Neo Components. Prueba sus animaciones y copia el código.">
+<link rel="icon" href="public/neo-mark.svg">
+<link rel="stylesheet" href="public/docs.css">
+<link rel="stylesheet" href="public/components.css">
+<link rel="stylesheet" href="public/chat.css?v=3">
+<script>
+const params=new URLSearchParams(location.search)
+if(["forma","color","acabado","cara","expresion","chat"].some(k=>params.has(k)))location.replace("creator.html"+location.search+location.hash)
+try{document.documentElement.dataset.theme=localStorage.getItem("neo.docs.theme")||"system"}catch{}
+</script>
+<script>
+try{if(localStorage.getItem("neo.docs.lang")==="en")document.documentElement.lang="en"}catch{}
+</script>
+<script defer src="public/neo-avatar.js"></script>
+<script defer src="public/docs.js"></script>
+</head>
+<body>
+<header>
+<button id="menu" aria-label="Abrir navegación" aria-controls="sections" aria-expanded="false" data-icon="menu"></button>
+<a class="brand" href="index.html" aria-label="Neo Components">
+  Neo
+  <svg aria-hidden="true" viewBox="0 0 180 40" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 19l10-.5"/>
+    <path d="M32 15C34 7 22 13 21 21S31 26 37 18
+      M44 12C38 11 33 25 39 26S51 12 45 12C42 12 44 20 55 13
+      L51 25C55 18 67 3 62 18L60 25C67 13 74 7 71 18S73 26 82 13
+      M83 12L74 37C76 28 85 11 91 12S90 27 82 25C87 27 95 21 99 16
+      M106 12C99 10 94 25 100 26S113 12 106 12C103 13 106 20 117 13
+      L113 25C120 14 129 6 125 18S130 26 136 19
+      C147 12 138 8 134 17S138 31 151 12
+      L147 25C154 14 163 6 159 18S163 25 168 17" transform="translate(3 0) scale(.88 1)"/>
+    <path d="M156 4C151 14 144 37 158 21L167 11C163 16 175 22 166 25Q161 27 160 24Q170 25 178 17M146 12L163 10"/>
+  </svg>
+</a>
+<span class="version">v1.0.0</span>
+<div class="tools">
+<button id="search" aria-label="Buscar en la documentación" data-icon="search"><span>Buscar</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/Bnegax/neo-avatar" aria-label="GitHub" title="Ver código en GitHub" data-icon="github"></a>
+<button id="language" lang="en" aria-label="English">EN</button>
+<div class="seg" id="theme" role="group" aria-label="Tema">
+<button data-theme="light" data-icon="sun" aria-label="Claro" title="Claro"></button>
+<button data-theme="system" data-icon="monitor" aria-label="Sistema" title="Sistema"></button>
+<button data-theme="dark" data-icon="moon" aria-label="Oscuro" title="Oscuro"></button>
+</div>
+</div>
+</header>
+<div class="columns">
+<nav id="sections" aria-label="Documentación">
+<h3>Primeros pasos</h3>
+<a href="index.html" data-page="inicio" data-keywords="Integra avatares animados, grupos y mensajes en tu aplicación con Neo Components." data-icon="book">Introducción</a>
+<a href="instalar.html" data-page="instalar" data-keywords="Instala el paquete desde GitHub en tu proyecto. El módulo de chat funciona con JavaScript y TypeScript, sin dependencias de interfaz." data-icon="terminal">Instalación</a>
+<h3>Avatares</h3>
+<a href="personajes.html" data-page="personajes" data-keywords="Modela el cuerpo, añade rasgos y guarda la forma en JSON para seguir editándola o usarla en el estudio." data-icon="braces">Crear personaje</a>
+<a href="avatar.html" aria-current="page" data-page="avatar" data-keywords="Crea personajes interactivos y personaliza el cuerpo, los ojos y las animaciones." data-icon="face">Avatar 3D</a><div class="parts"><a data-part="General" data-keywords="Combina forma, color, material y expresión. Copia el resultado en HTML o JSON. Un personaje, tres materiales Reaccionar a un mensaje" href="avatar-general.html">General</a><a data-part="Formas" data-keywords="Cambia la silueta de Neo y observa cómo se adaptan los ojos, el volumen y la pantalla. Transformar el cuerpo Adaptar la pantalla" href="avatar-formas.html">Formas</a><a data-part="Colores" data-keywords="Elige un color para el cuerpo o introduce su valor hexadecimal. La forma y el material se conservan. Cambiar el color con botones Color según el estado" href="avatar-colores.html">Colores</a><a data-part="Estilos" data-keywords="Compara cómo responde cada superficie a la luz, desde el color plano hasta el cristal y el peluche. Del plano al brillo Texturas de tejido" href="avatar-estilos.html">Estilos</a><a data-part="Ojos" data-keywords="Prueba la mirada de píldora sobre el cuerpo o combina los ojos internos con una pantalla. Cambiar el tipo de ojo Mostrar la mirada en un visor Contorno de los ojos Reflejo interno" href="avatar-ojos.html">Ojos</a><a data-part="Expresiones" data-keywords="Elige un gesto por categoría y vuelve a pulsarlo para repetir la transición. Durante una conversación Del descanso a la actividad" href="avatar-expresiones.html">Expresiones</a><a data-part="Disfraces" data-keywords="Prueba un conjunto completo sobre tu personaje. Vuelve a pulsar el disfraz seleccionado para quitárselo. Vestir al personaje según su tarea Cambiar y quitar un disfraz" href="avatar-disfraces.html">Disfraces</a><a aria-current="page" data-part="Animaciones" data-keywords="Prueba movimientos, cambia la velocidad y decide si quieres repetir la acción en bucle. Responder a una acción Cambiar la velocidad" href="avatar-animaciones.html">Animaciones</a></div>
+<a href="temas.html" data-page="temas" data-keywords="Elige claro, oscuro o sistema en la barra superior. Para que Neo se vea blanco en el tema oscuro, añade &quot;darkColor&quot;: &quot;#ffffff&quot; a su JSON. Los ojos ajustan el contraste automáticamente si omites ink." data-icon="sun">Colores y temas</a>
+<h3>Conversación</h3>
+<a href="globos.html" data-page="globos" data-keywords="Prueba los mensajes entrantes y salientes con los componentes Message y Bubble de shadcn/ui." data-icon="chat">Globos</a>
+<a href="chat.html" data-page="chat" data-keywords="Configura tu grupo de hasta cuatro miembros, personaliza la píldora de la cabecera y prueba el chat con tu equipo." data-icon="chat">Chat de equipo</a>
+<h3>Animaciones</h3>
+<a href="actividad.html" data-page="actividad" data-keywords="Prueba el estado de un bot o prepara una secuencia de turnos para el equipo." data-icon="pulse">Actividad</a>
+<h3>Herramientas</h3>
+<a href="creator.html" data-icon="edit">Creador de avatares <span>↗</span></a>
+<a href="creator.html?chat=1" data-icon="grid">Editor de chat <span>↗</span></a>
+</nav>
+<main>
+<section id="avatar">
+<div class="guide-head"><h1>Animaciones</h1><div id="guide-actions" class="neo-ui"></div></div>
+<p class="intro">Prueba movimientos, cambia la velocidad y decide si quieres repetir la acción en bucle.</p>
+<div id="workbench" class="neo-ui"></div>
+</section>
+
+<div class="page-links" aria-label="Páginas relacionadas"><a href="personajes.html">← Crear personaje</a><a href="temas.html">Colores y temas →</a></div>
+<footer>© 2026 Plácido Venegas · <a href="LICENSE.txt">Licencia de uso no comercial</a> · <a href="THIRD_PARTY_NOTICES.md">Créditos</a></footer>
+</main><aside id="guide-index" aria-label="En esta página"></aside>
+</div>
+<dialog id="finder"><input type="search" aria-label="Buscar" placeholder="Buscar componentes y guías…" autofocus><div></div></dialog>
+</body></html>
